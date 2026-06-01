@@ -7,75 +7,89 @@ metadata:
     {{- include "valkey-operator.labels" . | nindent 4 }}
 rules:
 - apiGroups:
-  - ""
+    - 
   resources:
-  - configmaps
-  - persistentvolumeclaims
-  - secrets
-  - services
+    - configmaps
+    - persistentvolumeclaims
+    - secrets
+    - services
   verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
 - apiGroups:
-  - ""
+    - 
   resources:
-  - pods
+    - pods
   verbs:
-  - get
-  - list
-  - watch
+    - get
+    - list
+    - watch
+    - delete
+    - create
 - apiGroups:
-  - apps
+    - apps
   resources:
-  - deployments
-  - statefulsets
+    - deployments
+    - statefulsets
   verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
 - apiGroups:
-  - events.k8s.io
+    - events.k8s.io
   resources:
-  - events
+    - events
   verbs:
-  - create
-  - patch
+    - create
+    - patch
 - apiGroups:
-  - valkey.io
+    - policy
   resources:
-  - valkeyclusters
-  - valkeynodes
+    - poddisruptionbudgets
   verbs:
-  - create
-  - delete
-  - get
-  - list
-  - patch
-  - update
-  - watch
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
 - apiGroups:
-  - valkey.io
+    - valkey.io
   resources:
-  - valkeyclusters/finalizers
-  - valkeynodes/finalizers
+    - valkeyclusters
+    - valkeynodes
   verbs:
-  - update
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
 - apiGroups:
-  - valkey.io
+    - valkey.io
   resources:
-  - valkeyclusters/status
-  - valkeynodes/status
+    - valkeyclusters/finalizers
+    - valkeynodes/finalizers
   verbs:
-  - get
-  - patch
-  - update
+    - update
+- apiGroups:
+    - valkey.io
+  resources:
+    - valkeyclusters/status
+    - valkeynodes/status
+  verbs:
+    - get
+    - patch
+    - update
 {{- end }}
